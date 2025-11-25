@@ -1,0 +1,46 @@
+# .gitignore for a Rust workspace where each crate is a subfolder
+
+# Build artifacts
+/target/
+**/target/
+**/target/**
+
+# Cargo lockfiles (optional for multi-crate learning repos)
+**/Cargo.lock
+
+# Generated artifacts and debug symbols
+**/*.rlib
+**/*.rmeta
+**/*.dSYM
+**/*.exe
+**/*.dll
+**/*.so
+**/*.dylib
+
+# IDE/editor files
+.vscode/
+.idea/
+*.iml
+
+# Backup/temp files
+*.swp
+*.swo
+*~
+*.tmp
+*.log
+
+# macOS/Windows system files
+.DS_Store
+Thumbs.db
+
+# Coverage / profiler / test output
+coverage/
+lcov.info
+*.profdata
+
+# Node/npm (if you occasionally include JS tooling)
+node_modules/
+
+# Environment files (if you keep secrets locally)
+.env
+.env.*
