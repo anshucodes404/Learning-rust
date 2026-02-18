@@ -1,34 +1,15 @@
 #![allow(dead_code, unused_variables)]
 
-mod database {
-    pub enum Status {
-        Connected,
-        Interrupted,
-    }
+mod database;
 
-    pub fn connect_to_db() -> Status {
-        Status::Connected
-    }
+pub mod auth_util;
 
-    pub fn get_user() {}
-}
-
-pub mod auth_util {
-    pub fn login(cred: models::Credentials) {
-        super::database::get_user();
-    }
-
-    pub mod models {
-        pub struct Credentials {
-            pub username: String,
-            pub password: String,
-        }
-    }
-}
+use database::{Status, connect_to_db};
+use auth_util::login;
 
 pub fn authenticate(cred: auth_util::models::Credentials) {
-    if let database::Status::Connected = database::connect_to_db() {
-        auth_util::login(cred);
+    if let Status::Connected = connect_to_db() {
+        login(cred);
         println!("authenticated");
     }
 }
