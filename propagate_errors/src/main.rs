@@ -1,4 +1,5 @@
 use std::io::{self, Read};
+use std::error::Error;
 use std::fs::File;
 
 // fn main() {
@@ -59,16 +60,30 @@ use std::fs::File;
 // 
 
 
-fn last_char_of_first_line(text: &str) -> Option<char> {
-    text.lines().next()?.chars().last()
-}
+// fn last_char_of_first_line(text: &str) -> Option<char> {
+//     text.lines().next()?.chars().last()
+// }
 
-fn main() {
-    assert_eq!(
-        last_char_of_first_line("Hello, world\nHow are you today?"),
-        Some('d')
-    );
+// fn main() {
+//     assert_eq!(
+//         last_char_of_first_line("Hello, world\nHow are you today?"),
+//         Some('d')
+//     );
 
-    assert_eq!(last_char_of_first_line(""), None);
-    assert_eq!(last_char_of_first_line("\nhi"), None);
+//     assert_eq!(last_char_of_first_line(""), None);
+//     assert_eq!(last_char_of_first_line("\nhi"), None);
+// }
+// 
+// 
+
+// for now Box<dyn Error> is any kind of error
+fn main() -> Result<(), Box<dyn Error>> {
+    let greeting_file = File::open("hello.txt")?;
+    
+    let mut username = String::new();
+    
+    File::open("hello.txt")?.read_to_string(&mut username)?;
+    
+    
+    Ok(())
 }
