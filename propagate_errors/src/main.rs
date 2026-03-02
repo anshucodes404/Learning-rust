@@ -1,3 +1,4 @@
+#![allow(unused)]
 use std::io::{self, Read};
 use std::error::Error;
 use std::fs::File;
@@ -87,3 +88,4 @@ fn main() -> Result<(), Box<dyn Error>> {
     
     Ok(())
 }
+
